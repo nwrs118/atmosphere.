@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+tmp/
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.local
+*.tsbuildinfo
+.env*
+!.env.example
+firebase-applet-config.json
+firebase-applet-config.xml

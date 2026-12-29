@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account document stored upon sign in via Google, GitHub, or Email.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Firebase Auth UID matching request.auth.uid",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user",
+          "maxLength": 150
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar photo URL",
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "description": "Authentication provider used: google.com, github.com, or password",
+          "maxLength": 50
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp in ISO string format",
+          "maxLength": 50
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "Last login timestamp in ISO string format",
+          "maxLength": 50
+        }
+      },
+      "required": ["id", "name", "email", "provider", "createdAt", "lastLoginAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private profile document for each authenticated user, accessible strictly by the owning user."
+    }
+  }
+}

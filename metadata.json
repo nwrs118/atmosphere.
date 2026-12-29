@@ -1,0 +1,6 @@
+{
+  "name": "Atmosphere — La météo, en perspective",
+  "description": "Plateforme météo moderne et professionnelle en React avec navigation glassmorphisme, prévisions en direct, carte météo, ambiance sonore et assistant IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

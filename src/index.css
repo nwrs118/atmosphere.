@@ -1,0 +1,572 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-brand: 'Pacifico', 'Damion', cursive;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #071328;
+  background-image:
+    radial-gradient(1200px 700px at 80% -10%, rgba(29, 79, 145, 0.45) 0%, transparent 60%),
+    radial-gradient(800px 500px at 15% 30%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #071328 0%, #0b1d3a 50%, #071328 100%);
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Light Mode Body & Global Background */
+html.light body {
+  background-color: #f0f6ff;
+  background-image:
+    radial-gradient(1200px 700px at 80% -10%, rgba(56, 189, 248, 0.2) 0%, transparent 60%),
+    radial-gradient(800px 500px at 15% 30%, rgba(251, 191, 36, 0.14) 0%, transparent 50%),
+    linear-gradient(180deg, #f0f7ff 0%, #e6f1fc 50%, #f2f7fd 100%);
+  color: #0c1e38;
+}
+
+/* Glassmorphism custom utilities - Dark Mode defaults */
+.glass-nav {
+  background: rgba(11, 29, 58, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-nav-scrolled {
+  background: rgba(7, 19, 40, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  box-shadow:
+    0 20px 48px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel {
+  background: rgba(14, 32, 64, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Dashboard Panel and Control Utilities */
+.panel {
+  background: rgba(19, 34, 61, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.subpanel {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.control {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.control:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.active-unit {
+  background: rgba(125, 211, 252, 0.22) !important;
+  color: #bae6fd !important;
+  border-color: rgba(125, 211, 252, 0.35) !important;
+}
+
+.eyebrow {
+  color: #9aacc7;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.forecast-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+.forecast-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.forecast-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9px;
+}
+
+/* Dynamic scene background - Dark Mode */
+.app-scene-bg {
+  background:
+    radial-gradient(ellipse at 82% 6%, var(--glow, rgba(48, 124, 190, 0.42)), transparent 38%),
+    linear-gradient(160deg, var(--c1, #101f3b), var(--c2, #0b1428) 60%, var(--c3, #111b35));
+  transition: background 0.6s ease;
+}
+
+.app-scene-bg[data-scene='sunny'] {
+  --glow: rgba(255, 190, 80, 0.42);
+  --c1: #1b4a80;
+  --c2: #123560;
+  --c3: #0b1428;
+}
+.app-scene-bg[data-scene='night'] {
+  --glow: rgba(120, 100, 220, 0.35);
+  --c1: #0f1730;
+  --c2: #0b1226;
+  --c3: #070c1c;
+}
+.app-scene-bg[data-scene='partly'] {
+  --glow: rgba(120, 180, 240, 0.35);
+  --c1: #17375f;
+  --c2: #112a4c;
+  --c3: #0b1428;
+}
+.app-scene-bg[data-scene='cloudy'] {
+  --glow: rgba(150, 170, 200, 0.25);
+  --c1: #1e2a3f;
+  --c2: #18233a;
+  --c3: #0e1628;
+}
+.app-scene-bg[data-scene='fog'] {
+  --glow: rgba(190, 200, 215, 0.22);
+  --c1: #2a3445;
+  --c2: #212b3b;
+  --c3: #141b29;
+}
+.app-scene-bg[data-scene='rain'] {
+  --glow: rgba(70, 110, 160, 0.3);
+  --c1: #14243d;
+  --c2: #0f1b30;
+  --c3: #0a1222;
+}
+.app-scene-bg[data-scene='snow'] {
+  --glow: rgba(200, 225, 255, 0.28);
+  --c1: #24354f;
+  --c2: #1b2a42;
+  --c3: #101a2e;
+}
+.app-scene-bg[data-scene='storm'] {
+  --glow: rgba(120, 90, 190, 0.3);
+  --c1: #161a2e;
+  --c2: #101326;
+  --c3: #080a16;
+}
+
+/* =========================================================================
+   LIGHT MODE DESIGN ENHANCEMENTS (Crisp, High Contrast, Luminous Frosted Sky)
+   ========================================================================= */
+
+html.light .glass-nav {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(186, 215, 242, 0.7);
+  box-shadow:
+    0 16px 40px -10px rgba(20, 60, 110, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .glass-nav-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  box-shadow:
+    0 20px 48px -10px rgba(20, 60, 110, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(186, 215, 242, 0.6);
+  box-shadow: 0 10px 30px -5px rgba(20, 60, 110, 0.06);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(186, 215, 242, 0.7);
+  box-shadow: 0 20px 45px -8px rgba(20, 60, 110, 0.1);
+}
+
+html.light .panel {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(186, 215, 242, 0.75);
+  box-shadow:
+    0 20px 48px -10px rgba(24, 64, 118, 0.1),
+    0 4px 12px -2px rgba(24, 64, 118, 0.04);
+  color: #0c1e38;
+}
+
+html.light .subpanel {
+  background: rgba(241, 247, 255, 0.85);
+  border-color: rgba(195, 222, 248, 0.7);
+  color: #0c1e38;
+}
+
+html.light .subpanel:hover {
+  background: #ffffff;
+  border-color: rgba(14, 165, 233, 0.4);
+  box-shadow: 0 4px 14px rgba(24, 64, 118, 0.06);
+}
+
+html.light .control {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(186, 215, 242, 0.8);
+  color: #0f223d;
+  box-shadow: 0 2px 6px rgba(24, 64, 118, 0.04);
+}
+
+html.light .control:hover {
+  background: #ffffff;
+  border-color: #0284c7;
+  color: #0284c7;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15);
+}
+
+html.light .active-unit {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3) !important;
+}
+
+html.light .eyebrow {
+  color: #3b6088;
+  font-weight: 700;
+}
+
+html.light .forecast-scroll {
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+/* Light Mode Scene Atmospheres */
+html.light .app-scene-bg {
+  background:
+    radial-gradient(ellipse at 82% 6%, var(--glow, rgba(14, 165, 233, 0.25)), transparent 45%),
+    linear-gradient(160deg, var(--c1, #e0f2fe), var(--c2, #f0f7ff) 60%, var(--c3, #e6f1fc));
+}
+
+html.light .app-scene-bg[data-scene='sunny'] {
+  --glow: rgba(245, 158, 11, 0.28);
+  --c1: #e0f2fe;
+  --c2: #fef9c3;
+  --c3: #f0f9ff;
+}
+
+html.light .app-scene-bg[data-scene='night'] {
+  --glow: rgba(99, 102, 241, 0.22);
+  --c1: #dbeafe;
+  --c2: #ede9fe;
+  --c3: #f1f5f9;
+}
+
+html.light .app-scene-bg[data-scene='partly'] {
+  --glow: rgba(14, 165, 233, 0.25);
+  --c1: #e0f2fe;
+  --c2: #f0f9ff;
+  --c3: #f8fafc;
+}
+
+html.light .app-scene-bg[data-scene='cloudy'] {
+  --glow: rgba(148, 163, 184, 0.25);
+  --c1: #e2e8f0;
+  --c2: #f1f5f9;
+  --c3: #f8fafc;
+}
+
+html.light .app-scene-bg[data-scene='fog'] {
+  --glow: rgba(203, 213, 225, 0.35);
+  --c1: #f1f5f9;
+  --c2: #e2e8f0;
+  --c3: #f8fafc;
+}
+
+html.light .app-scene-bg[data-scene='rain'] {
+  --glow: rgba(56, 189, 248, 0.25);
+  --c1: #e2e8f0;
+  --c2: #e0f2fe;
+  --c3: #f1f5f9;
+}
+
+html.light .app-scene-bg[data-scene='snow'] {
+  --glow: rgba(186, 230, 253, 0.35);
+  --c1: #f0fdf4;
+  --c2: #f0f9ff;
+  --c3: #ffffff;
+}
+
+html.light .app-scene-bg[data-scene='storm'] {
+  --glow: rgba(139, 92, 246, 0.25);
+  --c1: #cbd5e1;
+  --c2: #e2e8f0;
+  --c3: #f1f5f9;
+}
+
+/* Light mode typography & contrast enhancements inside panels */
+html.light .panel h1,
+html.light .panel h2,
+html.light .panel h3,
+html.light .panel h4 {
+  color: #0c1e38;
+}
+
+html.light .panel .text-slate-100,
+html.light .panel .text-slate-200 {
+  color: #172c4d;
+}
+
+html.light .panel .text-slate-300 {
+  color: #2a4365;
+}
+
+html.light .panel .text-slate-400 {
+  color: #4b668a;
+}
+
+html.light .panel .text-slate-500 {
+  color: #627d9e;
+}
+
+html.light .panel .text-white:not(.btn-keep-white) {
+  color: #0c1e38;
+}
+
+html.light .panel .border-white\/5,
+html.light .panel .border-white\/10,
+html.light .panel .border-white\/15,
+html.light .panel .border-white\/20 {
+  border-color: rgba(186, 215, 242, 0.65);
+}
+
+html.light .panel .bg-white\/\[0\.03\],
+html.light .panel .bg-white\/\[0\.04\],
+html.light .panel .bg-white\/\[0\.05\],
+html.light .panel .bg-white\/5 {
+  background-color: rgba(241, 247, 255, 0.85);
+  border-color: rgba(195, 222, 248, 0.7);
+}
+
+html.light .panel .bg-white\/\[0\.08\],
+html.light .panel .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(186, 215, 242, 0.8);
+}
+
+html.light .panel .hover\:bg-white\/\[0\.07\]:hover,
+html.light .panel .hover\:bg-white\/10:hover {
+  background-color: #ffffff;
+}
+
+html.light .panel .bg-black\/25,
+html.light .panel .bg-black\/30 {
+  background-color: rgba(235, 243, 252, 0.9);
+  border-color: rgba(186, 215, 242, 0.7);
+}
+
+/* Light mode autocompletion dropdown & chat bubbles */
+html.light .panel .search-dropdown-menu {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(186, 215, 242, 0.8);
+  box-shadow: 0 20px 45px rgba(15, 34, 61, 0.12);
+}
+
+html.light .chat-bubble-assistant {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(186, 215, 242, 0.8);
+  color: #0c1e38;
+}
+
+html.light .chat-bubble-user {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+}
+
+/* Ambient animated gradient glow */
+@keyframes ambientGlow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.ambient-glow {
+  animation: ambientGlow 8s ease-in-out infinite;
+}
+
+@keyframes sunbeamsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sunbeams-spin {
+  animation: sunbeamsSpin 90s linear infinite;
+  will-change: transform;
+}
+
+/* Splash screen entrance animations (compositor-only) */
+@keyframes splashLogoEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashWordmarkEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes splashHaloPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+.splash-logo {
+  animation: splashLogoEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.splash-wordmark {
+  opacity: 0;
+  animation: splashWordmarkEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+  will-change: transform, opacity;
+}
+
+.splash-halo {
+  animation: splashHaloPulse 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Simple page & scroll animations (compositor-only) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  will-change: transform, opacity;
+}
+
+.hero-enter-delayed {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+  will-change: transform, opacity;
+}
+
+.gentle-float {
+  animation: gentleFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunbeams-spin,
+  .ambient-glow,
+  .gentle-float,
+  .hero-enter,
+  .hero-enter-delayed {
+    animation: none;
+  }
+
+  .splash-logo,
+  .splash-wordmark,
+  .splash-halo,
+  .reveal-section {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
